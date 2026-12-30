@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display SC", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-gold: #dcb96f;
+  --color-cream: #f8efd9;
+  --color-bark: #1b150d;
+}
+
+html, body, #root { height: 100%; margin: 0; overflow: hidden; background: var(--color-bark); color: var(--color-cream); }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+.glass {
+  background: rgb(28 21 12 / 0.74);
+  border: 1px solid rgb(220 185 111 / 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+}
+.text-scrim { text-shadow: 0 2px 14px rgb(0 0 0 / 0.75), 0 1px 3px rgb(0 0 0 / 0.6); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.orb {
+  width: 30px; height: 30px; border-radius: 999px;
+  background: radial-gradient(circle, #fffdf0 0 30%, #ffe27a 55%, rgb(255 200 60 / 0.2) 72%, transparent 75%);
+  box-shadow: 0 0 24px 10px rgb(255 214 100 / 0.55);
+  animation: pulse-orb 2.4s ease-in-out infinite;
+}
+@keyframes pulse-orb { 50% { transform: scale(1.18); box-shadow: 0 0 38px 16px rgb(255 214 100 / 0.4); } }
+
+.window-glow {
+  border-radius: 12px;
+  background: radial-gradient(ellipse, rgb(255 226 130 / 0.3), transparent 70%);
+  animation: pulse-window 3s ease-in-out infinite;
+}
+.window-glow:hover, .window-glow:focus-visible {
+  animation: none;
+  opacity: 1;
+  box-shadow: 0 0 26px 6px rgb(255 214 100 / 0.5), inset 0 0 18px rgb(255 226 130 / 0.45);
+}
+@keyframes pulse-window { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+}
